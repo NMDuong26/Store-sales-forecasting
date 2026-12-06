@@ -20,13 +20,14 @@ Kỳ 31/07–15/08 có sai số cao nhất. Bước tiếp theo là xây đặc 
 
 ## Lịch sử nộp Kaggle
 
-[Lộ trình nộp đến Step 22](submission-roadmap.md) ghi 24 lần đối chiếu CSV. Bản tốt nhất là Step 20 với 0,36598. Bản mới nhất là Step 22 với 0,36598.
+[Lộ trình nộp đến Step 23](submission-roadmap.md) ghi 25 lần đối chiếu CSV. Bản tốt nhất là Step 23 với 0,36594. Bản mới nhất là Step 23 với 0,36594.
 
 | Step | Thay đổi | RMSLE nội bộ | Kaggle |
 | --- | --- | ---: | ---: |
 | 20 | Rút cửa sổ chuẩn hóa nhánh đệ quy xuống 180 ngày và chia dự báo trực tiếp theo hai khối ngày. | 0,37919 | 0,36598 |
 | 21 | Thử dự báo log-sales trực tiếp trên thang mục tiêu gốc và mô hình hurdle hai tầng theo nhóm hàng. | 0,37920 | 0,36599 |
 | 22 | Điều chỉnh tín hiệu kỳ nghỉ Puente ở lượng giao dịch dự báo và các độ trễ doanh số. | 0,37919 | 0,36598 |
+| 23 | Thêm đặc trưng cửa hàng tương đồng trong cùng nhóm hàng, nhánh đệ quy 120 ngày và nhánh trực tiếp chia ba khối. | — | 0,36594 |
 
 ## Mẫu ghi thử nghiệm tiếp theo
 

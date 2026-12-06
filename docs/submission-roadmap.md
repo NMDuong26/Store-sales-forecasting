@@ -1,17 +1,17 @@
-# Lộ trình nộp Kaggle và cập nhật repo đến Step 22
+# Lộ trình nộp Kaggle và cập nhật repo đến Step 23
 
-Repo cá nhân bắt đầu bằng khám phá dữ liệu và baseline theo tuần. Lịch sử thực nghiệm bên dưới mô tả những gì thay đổi từ dự báo tham chiếu đến Step 22. Dùng nó để bổ sung mã và notebook theo mốc triển khai, mỗi mốc ghi rõ phần nào đã có thể chạy lại.
+Repo cá nhân bắt đầu bằng khám phá dữ liệu và baseline theo tuần. Lịch sử thực nghiệm bên dưới mô tả những gì thay đổi từ dự báo tham chiếu đến Step 23. Dùng nó để bổ sung mã và notebook theo mốc triển khai, mỗi mốc ghi rõ phần nào đã có thể chạy lại.
 
 ## Mốc cần nhớ
 
 - **Baseline repo cá nhân** đạt **0,55322 RMSLE nội bộ** qua ba kỳ, chưa có điểm Kaggle trong lộ trình này.
 - **Step 0** là mốc Kaggle ban đầu của chuỗi thí nghiệm, đạt **0,37473**.
 - **Step 18** đạt **0,36599**, cải thiện **0,00016** so với Step 17.
-- **Step 19** đạt **0,36609**. Mốc tốt nhất sau các lần tiếp theo là **Step 20, 0,36598**. Step 22 là bản mới nhất với **0,36598**.
+- **Step 19** đạt **0,36609**. Mốc tốt nhất sau các lần tiếp theo là **Step 23, 0,36594**. Step 23 là bản mới nhất với **0,36594**.
 
 ## Bản nộp theo thứ tự
 
-File trong bảng nằm ở thư mục `results/` của workspace có kết quả thí nghiệm, hiện là `C:\Users\Admin\MachineLearning-Store-sales\results`. Các prefix như `36615` và `36599` là một phần tên file. Dùng cột **RMSLE Kaggle** để ghi điểm thực tế. Điểm các bước đến Step 18 được đối chiếu với bảng mốc trong notebook Step 19. Điểm Step 19 do người thực hiện xác nhận. Điểm Step 20–22 được ghi trong các notebook kế tiếp.
+File trong bảng nằm ở thư mục `results/` của workspace có kết quả thí nghiệm, hiện là `C:\Users\Admin\MachineLearning-Store-sales\results`. Các prefix như `36615` và `36599` là một phần tên file. Dùng cột **RMSLE Kaggle** để ghi điểm thực tế. Điểm các bước đến Step 18 được đối chiếu với bảng mốc trong notebook Step 19. Điểm Step 19 do người thực hiện xác nhận. Điểm Step 20–22 được ghi trong các notebook kế tiếp. Điểm Step 23 do người thực hiện xác nhận.
 
 `Δ` là điểm so với lần nộp liền trước, số âm là cải thiện. Cột cuối giữ điểm tốt nhất đã đạt tính đến từng lần nộp.
 
@@ -41,8 +41,9 @@ File trong bảng nằm ở thư mục `results/` của workspace có kết qu�
 | 20 | Rút cửa sổ chuẩn hóa nhánh đệ quy xuống 180 ngày và chia dự báo trực tiếp theo hai khối ngày. | `submission_36599_step20_recent_pf_log180_dir2b_grand.csv` | 0,36598 | −0,00011 | **0,36598** |
 | 21 | Thử dự báo log-sales trực tiếp trên thang mục tiêu gốc và mô hình hurdle hai tầng theo nhóm hàng. | `submission_36598_step21_recent_pf_rawlog_hurdle_grand.csv` | 0,36599 | +0,00001 | 0,36598 |
 | 22 | Điều chỉnh tín hiệu kỳ nghỉ Puente ở lượng giao dịch dự báo và các độ trễ doanh số. | `submission_36598_step22_puente_clean_txhat_pf_log_grand.csv` | 0,36598 | −0,00001 | 0,36598 |
+| 23 | Thêm đặc trưng cửa hàng tương đồng trong cùng nhóm hàng, nhánh đệ quy 120 ngày và nhánh trực tiếp chia ba khối. | `submission_36598_step23_pf_rec120_peer_dir4b_grand.csv` | 0,36594 | −0,00004 | **0,36594** |
 
-Đã kiểm tra cả 24 CSV. Mỗi file có đúng hai cột `id,sales`, 28.512 ID duy nhất theo đúng thứ tự `test.csv` và doanh số hữu hạn, không âm. Bản Step 18 và Step 19 có tên dễ nhầm, nên dùng tên đầy đủ trong bảng. Các bản đã có điểm có thể được ghi làm mốc lịch sử mà không cần nộp lại.
+Đã kiểm tra cả 25 CSV. Mỗi file có đúng hai cột `id,sales`, 28.512 ID duy nhất theo đúng thứ tự `test.csv` và doanh số hữu hạn, không âm. Bản Step 18 và Step 19 có tên dễ nhầm, nên dùng tên đầy đủ trong bảng. Các bản đã có điểm có thể được ghi làm mốc lịch sử mà không cần nộp lại.
 
 ## Thứ tự đẩy mã lên GitHub
 
@@ -61,6 +62,7 @@ File trong bảng nằm ở thư mục `results/` của workspace có kết qu�
 | 8. short-history per-family log-sales models | Step 20 | `src/step20_recent_pf_log180_rec.py`, `src/step20_recent_pf_log_dir2b.py`, [notebook](../notebooks/step20_recent_pf_log180_dir2b_grand_duong.ipynb) | Ghi điểm 0,36598 và thay đổi so với bản liền trước. |
 | 9. raw log-sales and hurdle experiments | Step 21 | `src/step21_recent_pf_hurdle_rec.py`, `src/step21_recent_pf_rawlog_rec.py`, [notebook](../notebooks/step21_recent_pf_rawlog_hurdle_grand_duong.ipynb) | Ghi điểm 0,36599 và thay đổi so với bản liền trước. |
 | 10. holiday-aware transaction and sales features | Step 22 | `src/step22_clean_txhat_v2.py`, `src/step22_puente_clean_pf_log_dir2b.py`, `src/step22_puente_clean_pf_log_rec.py`, [notebook](../notebooks/step22_puente_clean_txhat_pf_log_grand_duong.ipynb) | Ghi điểm 0,36598 và thay đổi so với bản liền trước. |
+| 11. peer features and best Kaggle submission | Step 23 | `src/step23_pf_multi16_direct.py`, `src/step23_pf_peer_dir4b.py`, `src/step23_pf_recent120_peer_rec.py`, [notebook](../notebooks/step23_pf_rec120_peer_dir4b_grand_duong.ipynb) | Ghi điểm 0,36594 và thay đổi so với bản liền trước. |
 
 Với mỗi đợt, ghi cả kết quả kiểm định và Kaggle nếu có. Có thể dùng mẫu [nhật ký thử nghiệm](experiments.md#mẫu-ghi-thử-nghiệm-tiếp-theo). README giữ các mốc chính để người đọc nắm được tiến trình, bảng trên giữ từng lần nộp.
 
@@ -72,4 +74,4 @@ Ví dụ tên mô tả khi lưu kết quả hoặc khi cần tạo một lượt
 - `Step 18 | PF-Log365 trực tiếp và đệ quy | 11 cột, 3 chặng`
 - `Step 19 | Global Direct + Per-Family Direct | 12 cột, 3 chặng`
 
-Dùng Step 20 (0,36598) làm tham chiếu cho lần thử tiếp theo. Một lần thử có thay đổi cấu hình, cutoff hoặc tập ID cần ghi rõ trước khi so sánh.
+Dùng Step 23 (0,36594) làm tham chiếu cho lần thử tiếp theo. Một lần thử có thay đổi cấu hình, cutoff hoặc tập ID cần ghi rõ trước khi so sánh.
