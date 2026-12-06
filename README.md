@@ -54,6 +54,7 @@ Các kỳ này dùng để kiểm định nội bộ. Kỳ Kaggle 16–31/08/201
 | Step 4–6 | Học sâu, Tweedie và cách ghép dự báo | [Notebook mở đầu](notebooks/step4_seq_dl_and_grand_reconcile_duong.ipynb) | 0,36816 |
 | Step 7–11 | Z-score, Huber, phân cấp và dữ liệu trước mở bán | [Notebook mở đầu](notebooks/step7_clean_pf_znorm_fullhist_duong.ipynb) | 0,36659 |
 | Step 12–16 | So sánh mô hình toàn cục, theo nhóm hàng và theo cửa hàng | [Notebook mở đầu](notebooks/step12_global_z_direct_horizon_grand_duong.ipynb) | 0,36619 (Step 14) |
+| Step 17 | PF-Z365, Ridge/Huber-Ridge và ghép 12 cột | [Notebook mở đầu](notebooks/step17_recent_pfz365_nontree_linear_grand_duong.ipynb) | 0,36615 |
 
 Để chạy các notebook mô hình, cài thêm \`requirements-models.txt\`. Các notebook xuất tổ hợp đọc CSV dự báo thành phần từ những bước trước trong \`results/\`. Xem input ở phần nạp dữ liệu của từng notebook và đối chiếu với [lộ trình nộp](docs/submission-roadmap.md). Checkout mới có thể chạy kiểm tra dữ liệu và baseline khi có dữ liệu Kaggle. Các notebook mô hình cần thêm đầu vào của từng thí nghiệm.
 
