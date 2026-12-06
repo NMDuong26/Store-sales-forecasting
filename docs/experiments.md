@@ -18,6 +18,10 @@ Báo cáo điểm kiểm định theo từng cửa sổ 16 ngày. So sánh các 
 
 Kỳ 31/07–15/08 có sai số cao nhất. Bước tiếp theo là xây đặc trưng theo cutoff và kiểm tra LightGBM trên cả ba kỳ.
 
+## Lịch sử nộp Kaggle
+
+[Lộ trình nộp đến Step 19](submission-roadmap.md) ghi 21 lần đối chiếu CSV. Bản tốt nhất là Step 18 với 0,36599. Bản thử mới nhất là Step 19 với 0,36609.
+
 ## Mẫu ghi thử nghiệm tiếp theo
 
 ```text

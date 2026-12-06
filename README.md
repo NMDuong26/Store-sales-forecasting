@@ -10,7 +10,7 @@ Phiên bản đầu kiểm tra dữ liệu và thiết lập một baseline ch�
 | --- | --- | --- |
 | **Khám phá dữ liệu** | Kiểm tra khóa cửa hàng–nhóm hàng–ngày, phạm vi thời gian, số 0, khuyến mãi và mẫu theo thứ. | [Notebook kiểm tra dữ liệu](notebooks/01_data_audit.ipynb) |
 | **Kiểm định và baseline** | Cố định ba kỳ 16 ngày và dự báo theo doanh số cùng thứ ở tuần gần nhất đã quan sát. | [Script baseline](scripts/baseline.py) |
-| **Tiền xử lý và tạo đặc trưng** | Dựng bảng theo cutoff, kiểm tra phép ghép và tạo đặc trưng lịch, khuyến mãi, độ trễ doanh số. | Tiếp theo |
+| **Tiền xử lý và tạo đặc trưng** | Dựng bảng theo cutoff, kiểm tra phép ghép và tạo đặc trưng lịch, khuyến mãi, độ trễ doanh số. | [Mã dựng dữ liệu](src/step1_clean_data.py) |
 | **Mô hình và đánh giá** | Thử LightGBM, so sánh với baseline, phân tích sai số rồi mở rộng sang học sâu và tổ hợp dự báo. | Theo [lộ trình phát triển](docs/roadmap.md) |
 
 ## Dữ liệu
@@ -34,6 +34,26 @@ Baseline **seasonal naive theo tuần** lấy doanh số của bảy ngày cuố
 
 Các kỳ này dùng để kiểm định nội bộ. Kỳ Kaggle 16–31/08/2017 sẽ được theo dõi riêng khi xuất bản nộp.
 
+## Các mốc Kaggle đã ghi nhận
+
+| Lần thử | Thay đổi nổi bật | RMSLE Kaggle |
+| --- | --- | ---: |
+| Step 0 | Tổ hợp tham chiếu ban đầu | 0,37473 |
+| Step 14 | Ghép dự báo trực tiếp và đệ quy theo nhóm hàng | 0,36619 |
+| Step 17 | PF-Z365 và tổ hợp theo ba chặng | 0,36615 |
+| **Step 18** | **PF-Log365 và tầng ghép 11 cột** | **0,36599** |
+| Step 19 | Thử thêm dự báo trực tiếp toàn cục và theo nhóm hàng | 0,36609 |
+
+**Step 18 có điểm Kaggle tốt nhất. Step 19 là bản thử mới nhất.** Xem [lộ trình nộp và cập nhật mã](docs/submission-roadmap.md) để tra từng CSV và thứ tự đưa notebook, mã nguồn lên GitHub. Bảng này ghi các kết quả thực nghiệm. Phần dưới liệt kê mã đã được đưa vào repo theo từng đợt.
+
+## Mã mô hình đã đưa vào repo
+
+| Đợt | Nội dung | Điểm vào | Mốc Kaggle |
+| --- | --- | --- | ---: |
+| Step 1–3 | Làm sạch và dự báo cây | [Notebook mở đầu](notebooks/step1_clean_aug16_and_lead1_duong.ipynb) | 0,36831 |
+
+Để chạy các notebook mô hình, cài thêm \`requirements-models.txt\`. Các notebook xuất tổ hợp đọc CSV dự báo thành phần từ những bước trước trong \`results/\`. Xem input ở phần nạp dữ liệu của từng notebook và đối chiếu với [lộ trình nộp](docs/submission-roadmap.md). Checkout mới có thể chạy kiểm tra dữ liệu và baseline khi có dữ liệu Kaggle. Các notebook mô hình cần thêm đầu vào của từng thí nghiệm.
+
 ## Cài đặt và chạy
 
 Dùng Python 3.12. Tải dữ liệu Kaggle và giải nén `train.csv`, `test.csv` vào `data/raw/`. Từ thư mục gốc của repo, chạy trên PowerShell:
@@ -54,4 +74,4 @@ Nếu CSV đã nằm ở một thư mục khác, truyền đường dẫn trực
 
 ## Theo dõi cải tiến
 
-Mỗi thay đổi được ghi vào [nhật ký thử nghiệm](docs/experiments.md), gồm giả thuyết, cấu hình, điểm theo từng kỳ và quyết định tiếp theo. Bước gần nhất là dựng bảng đặc trưng theo cutoff và đánh giá LightGBM trên cùng tập ID để đo mức cải thiện so với **0,55322**.
+Mỗi thay đổi được ghi vào [nhật ký thử nghiệm](docs/experiments.md), gồm giả thuyết, cấu hình, điểm theo từng kỳ và quyết định tiếp theo. Sau mỗi lần thử, ghi kết quả theo kỳ, kiểm tra ca sai số và cập nhật mốc tốt nhất khi có điểm mới.
