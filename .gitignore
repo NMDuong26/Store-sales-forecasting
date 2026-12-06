@@ -1,0 +1,33 @@
+# Local data and generated forecasts
+/data/raw/
+/results/
+/checkpoints/
+/catboost_info/
+/lightning_logs/
+**/catboost_info/
+**/lightning_logs/
+*.ckpt
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.npy
+*.npz
+
+# Python environments, caches and local credentials
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.env*
+!.env.example
+kaggle.json
+.kaggle/
+
+# Editor and operating system files
+.vscode/
+Thumbs.db
+.DS_Store

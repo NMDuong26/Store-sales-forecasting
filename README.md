@@ -1,0 +1,57 @@
+# Dự báo doanh số cửa hàng
+
+Dự đoán doanh số theo ngày cho **54 cửa hàng và 33 nhóm sản phẩm** của Corporación Favorita. Mỗi lần dự báo gồm **16 ngày** cho **1.782 chuỗi cửa hàng–nhóm hàng**, tương ứng 28.512 dòng dự báo.
+
+Phiên bản đầu kiểm tra dữ liệu và thiết lập một baseline chạy được. Mỗi cải tiến tiếp theo sẽ được đánh giá trên cùng các mốc thời gian và ghi lại trong nhật ký.
+
+## Quy trình phát triển
+
+| Giai đoạn | Việc thực hiện | Trạng thái |
+| --- | --- | --- |
+| **Khám phá dữ liệu** | Kiểm tra khóa cửa hàng–nhóm hàng–ngày, phạm vi thời gian, số 0, khuyến mãi và mẫu theo thứ. | [Notebook kiểm tra dữ liệu](notebooks/01_data_audit.ipynb) |
+| **Kiểm định và baseline** | Cố định ba kỳ 16 ngày và dự báo theo doanh số cùng thứ ở tuần gần nhất đã quan sát. | [Script baseline](scripts/baseline.py) |
+| **Tiền xử lý và tạo đặc trưng** | Dựng bảng theo cutoff, kiểm tra phép ghép và tạo đặc trưng lịch, khuyến mãi, độ trễ doanh số. | Tiếp theo |
+| **Mô hình và đánh giá** | Thử LightGBM, so sánh với baseline, phân tích sai số rồi mở rộng sang học sâu và tổ hợp dự báo. | Theo [lộ trình phát triển](docs/roadmap.md) |
+
+## Dữ liệu
+
+`train.csv` chứa lịch sử doanh số và khuyến mãi. `test.csv` xác định các ngày, cửa hàng, nhóm hàng và ID cần dự báo. Dữ liệu bổ sung về cửa hàng, ngày lễ, giá dầu và giao dịch sẽ được đưa vào theo từng thí nghiệm. [Dữ liệu Kaggle Store Sales](https://www.kaggle.com/competitions/store-sales-time-series-forecasting/data)
+
+- Train có **3.000.888 dòng**, trong đó khoảng **31,3%** có doanh số bằng 0. Giá trị 0 quan sát được được giữ riêng với giá trị thiếu.
+- Notebook kiểm tra ID, khóa thời gian và độ phủ trước khi làm sạch. Tỷ lệ có khuyến mãi thay đổi rõ trong năm 2014. Đây là một tín hiệu cần lưu ý khi chọn cửa sổ huấn luyện.
+- Mỗi đặc trưng sẽ có quy tắc về thời điểm khả dụng. Doanh số dùng cho lag và thống kê trượt phải có trước thời điểm dự báo.
+
+## Baseline và kiểm định
+
+Baseline **seasonal naive theo tuần** lấy doanh số của bảy ngày cuối đã quan sát và lặp theo thứ cho cả 16 ngày. Ví dụ, cả hai thứ Hai trong cửa sổ dự báo dùng doanh số thứ Hai gần nhất tính đến cutoff. RMSLE đo sai số trên thang `log(1 + sales)`. Thấp hơn là tốt hơn.
+
+| Cutoff | Kỳ dự báo | RMSLE |
+| --- | --- | ---: |
+| 14/06/2017 | 15–30/06/2017 | 0,52146 |
+| 14/07/2017 | 15–30/07/2017 | 0,52117 |
+| 30/07/2017 | 31/07–15/08/2017 | 0,61704 |
+| | **Trung bình ba kỳ** | **0,55322** |
+
+Các kỳ này dùng để kiểm định nội bộ. Kỳ Kaggle 16–31/08/2017 sẽ được theo dõi riêng khi xuất bản nộp.
+
+## Cài đặt và chạy
+
+Dùng Python 3.12. Tải dữ liệu Kaggle và giải nén `train.csv`, `test.csv` vào `data/raw/`. Từ thư mục gốc của repo, chạy trên PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts\baseline.py
+```
+
+Nếu CSV đã nằm ở một thư mục khác, truyền đường dẫn trực tiếp:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\baseline.py --data "C:\duong-dan\train.csv"
+```
+
+Để chạy notebook trong VS Code, chọn kernel của `.venv`. Dữ liệu gốc và file sinh ra khi chạy được giữ ngoài Git.
+
+## Theo dõi cải tiến
+
+Mỗi thay đổi được ghi vào [nhật ký thử nghiệm](docs/experiments.md), gồm giả thuyết, cấu hình, điểm theo từng kỳ và quyết định tiếp theo. Bước gần nhất là dựng bảng đặc trưng theo cutoff và đánh giá LightGBM trên cùng tập ID để đo mức cải thiện so với **0,55322**.
