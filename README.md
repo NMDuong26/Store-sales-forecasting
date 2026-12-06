@@ -2,7 +2,7 @@
 
 Dự đoán doanh số theo ngày cho **54 cửa hàng và 33 nhóm sản phẩm** của Corporación Favorita. Mỗi lần dự báo gồm **16 ngày** cho **1.782 chuỗi cửa hàng–nhóm hàng**, tương ứng 28.512 dòng dự báo.
 
-Phiên bản đầu kiểm tra dữ liệu và thiết lập một baseline chạy được. Mỗi cải tiến tiếp theo sẽ được đánh giá trên cùng các mốc thời gian và ghi lại trong nhật ký.
+Dự án đi từ kiểm tra dữ liệu và baseline đến mô hình cây, học sâu và tổ hợp theo chặng dự báo. Các lần thử đến Step 19 được ghi theo thứ tự, kèm điểm kiểm định hoặc điểm Kaggle khi có.
 
 ## Quy trình phát triển
 
@@ -56,8 +56,9 @@ Các kỳ này dùng để kiểm định nội bộ. Kỳ Kaggle 16–31/08/201
 | Step 12–16 | So sánh mô hình toàn cục, theo nhóm hàng và theo cửa hàng | [Notebook mở đầu](notebooks/step12_global_z_direct_horizon_grand_duong.ipynb) | 0,36619 (Step 14) |
 | Step 17 | PF-Z365, Ridge/Huber-Ridge và ghép 12 cột | [Notebook mở đầu](notebooks/step17_recent_pfz365_nontree_linear_grand_duong.ipynb) | 0,36615 |
 | Step 18 | PF-Log365 và ghép 11 cột | [Notebook mở đầu](notebooks/step18_recent_pf_log365_clean_grand_duong.ipynb) | 0,36599 |
+| Step 19 | Thử nghiệm dự báo trực tiếp trên lịch sử gần | [Notebook mở đầu](notebooks/step19_recent_global_pfz365_dir_grand_duong.ipynb) | 0,36609 |
 
-Để chạy các notebook mô hình, cài thêm \`requirements-models.txt\`. Các notebook xuất tổ hợp đọc CSV dự báo thành phần từ những bước trước trong \`results/\`. Xem input ở phần nạp dữ liệu của từng notebook và đối chiếu với [lộ trình nộp](docs/submission-roadmap.md). Checkout mới có thể chạy kiểm tra dữ liệu và baseline khi có dữ liệu Kaggle. Các notebook mô hình cần thêm đầu vào của từng thí nghiệm.
+Để chạy các notebook mô hình, cài thêm `requirements-models.txt`. Các notebook xuất tổ hợp đọc CSV dự báo thành phần từ những bước trước trong `results/`. Xem input ở phần nạp dữ liệu của từng notebook và đối chiếu với [lộ trình nộp](docs/submission-roadmap.md). Checkout mới có thể chạy kiểm tra dữ liệu và baseline khi có dữ liệu Kaggle. Các notebook mô hình cần thêm đầu vào của từng thí nghiệm.
 
 ## Cài đặt và chạy
 

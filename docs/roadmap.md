@@ -12,6 +12,6 @@ Mỗi giai đoạn tạo ra một kết quả có thể kiểm tra và giải th
 | 06. Tổ hợp và giải thích | Học trọng số từ dự báo ngoài mẫu. So sánh trọng số chung với trọng số theo chặng dự báo. Dùng SHAP cho một mô hình cây. | Kết quả có và không ghép, biểu đồ theo ngày dự báo và một ca giải thích cụ thể. |
 | 07. Xuất dự báo và cập nhật | Xuất `id,sales`, kiểm tra đủ ID và giá trị không âm. Ghi điểm Kaggle theo phiên bản nếu có. | CSV có 28.512 dòng theo thứ tự test, kèm cấu hình và mục tương ứng trong nhật ký. |
 
-## Bước triển khai tiếp theo
+## Sau Step 19
 
-Tạo bảng đặc trưng đầu tiên với lag 7 và thống kê trượt từ doanh số đã biết. Kiểm tra một kỳ trước để xác nhận không đọc qua cutoff. Chạy đủ ba kỳ sau khi pipeline ổn định, rồi ghi chênh lệch so với baseline **0,55322** vào [nhật ký](experiments.md).
+Tiếp tục dùng Step 18 với RMSLE Kaggle 0,36599 làm mốc. Trên cùng các kỳ kiểm định, thử bỏ lần lượt từng nhánh dự báo trực tiếp mới của Step 19 và ghi chênh lệch RMSLE theo kỳ, chặng dự báo và nhóm sản phẩm. Xem [lịch sử bản nộp và file tương ứng](submission-roadmap.md).
