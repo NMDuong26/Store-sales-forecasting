@@ -52,6 +52,7 @@ Các kỳ này dùng để kiểm định nội bộ. Kỳ Kaggle 16–31/08/201
 | --- | --- | --- | ---: |
 | Step 1–3 | Làm sạch và dự báo cây | [Notebook mở đầu](notebooks/step1_clean_aug16_and_lead1_duong.ipynb) | 0,36831 |
 | Step 4–6 | Học sâu, Tweedie và cách ghép dự báo | [Notebook mở đầu](notebooks/step4_seq_dl_and_grand_reconcile_duong.ipynb) | 0,36816 |
+| Step 7–11 | Z-score, Huber, phân cấp và dữ liệu trước mở bán | [Notebook mở đầu](notebooks/step7_clean_pf_znorm_fullhist_duong.ipynb) | 0,36659 |
 
 Để chạy các notebook mô hình, cài thêm \`requirements-models.txt\`. Các notebook xuất tổ hợp đọc CSV dự báo thành phần từ những bước trước trong \`results/\`. Xem input ở phần nạp dữ liệu của từng notebook và đối chiếu với [lộ trình nộp](docs/submission-roadmap.md). Checkout mới có thể chạy kiểm tra dữ liệu và baseline khi có dữ liệu Kaggle. Các notebook mô hình cần thêm đầu vào của từng thí nghiệm.
 
