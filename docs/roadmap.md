@@ -12,6 +12,6 @@ Mỗi giai đoạn tạo ra một kết quả có thể kiểm tra và giải th
 | 06. Tổ hợp và giải thích | Học trọng số từ dự báo ngoài mẫu. So sánh trọng số chung với trọng số theo chặng dự báo. Dùng SHAP cho một mô hình cây. | Kết quả có và không ghép, biểu đồ theo ngày dự báo và một ca giải thích cụ thể. |
 | 07. Xuất dự báo và cập nhật | Xuất `id,sales`, kiểm tra đủ ID và giá trị không âm. Ghi điểm Kaggle theo phiên bản nếu có. | CSV có 28.512 dòng theo thứ tự test, kèm cấu hình và mục tương ứng trong nhật ký. |
 
-## Sau Step 21
+## Sau Step 22
 
 Dùng Step 20 (0,36598 Kaggle) làm mốc. Đối chiếu các thay đổi trên cùng ba kỳ kiểm định, ghi điểm theo chặng và phân tích sai số theo nhóm hàng. Xem [lịch sử bản nộp và file tương ứng](submission-roadmap.md).

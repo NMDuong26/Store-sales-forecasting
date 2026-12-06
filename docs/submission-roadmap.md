@@ -1,13 +1,13 @@
-# Lộ trình nộp Kaggle và cập nhật repo đến Step 21
+# Lộ trình nộp Kaggle và cập nhật repo đến Step 22
 
-Repo cá nhân bắt đầu bằng khám phá dữ liệu và baseline theo tuần. Lịch sử thực nghiệm bên dưới mô tả những gì thay đổi từ dự báo tham chiếu đến Step 21. Dùng nó để bổ sung mã và notebook theo mốc triển khai, mỗi mốc ghi rõ phần nào đã có thể chạy lại.
+Repo cá nhân bắt đầu bằng khám phá dữ liệu và baseline theo tuần. Lịch sử thực nghiệm bên dưới mô tả những gì thay đổi từ dự báo tham chiếu đến Step 22. Dùng nó để bổ sung mã và notebook theo mốc triển khai, mỗi mốc ghi rõ phần nào đã có thể chạy lại.
 
 ## Mốc cần nhớ
 
 - **Baseline repo cá nhân** đạt **0,55322 RMSLE nội bộ** qua ba kỳ, chưa có điểm Kaggle trong lộ trình này.
 - **Step 0** là mốc Kaggle ban đầu của chuỗi thí nghiệm, đạt **0,37473**.
 - **Step 18** đạt **0,36599**, cải thiện **0,00016** so với Step 17.
-- **Step 19** đạt **0,36609**. Mốc tốt nhất sau các lần tiếp theo là **Step 20, 0,36598**. Step 21 là bản mới nhất với **0,36599**.
+- **Step 19** đạt **0,36609**. Mốc tốt nhất sau các lần tiếp theo là **Step 20, 0,36598**. Step 22 là bản mới nhất với **0,36598**.
 
 ## Bản nộp theo thứ tự
 
@@ -40,8 +40,9 @@ File trong bảng nằm ở thư mục `results/` của workspace có kết qu�
 | 19 | Thêm dự báo trực tiếp toàn cục và theo nhóm hàng. Giữ các nhánh học sâu cũ, loại DL365 khỏi bản ghép cuối. | `submission_36599_step19_recent_global_pfz365_dir_grand.csv` | 0,36609 | +0,00010 | 0,36599 |
 | 20 | Rút cửa sổ chuẩn hóa nhánh đệ quy xuống 180 ngày và chia dự báo trực tiếp theo hai khối ngày. | `submission_36599_step20_recent_pf_log180_dir2b_grand.csv` | 0,36598 | −0,00011 | **0,36598** |
 | 21 | Thử dự báo log-sales trực tiếp trên thang mục tiêu gốc và mô hình hurdle hai tầng theo nhóm hàng. | `submission_36598_step21_recent_pf_rawlog_hurdle_grand.csv` | 0,36599 | +0,00001 | 0,36598 |
+| 22 | Điều chỉnh tín hiệu kỳ nghỉ Puente ở lượng giao dịch dự báo và các độ trễ doanh số. | `submission_36598_step22_puente_clean_txhat_pf_log_grand.csv` | 0,36598 | −0,00001 | 0,36598 |
 
-Đã kiểm tra cả 23 CSV. Mỗi file có đúng hai cột `id,sales`, 28.512 ID duy nhất theo đúng thứ tự `test.csv` và doanh số hữu hạn, không âm. Bản Step 18 và Step 19 có tên dễ nhầm, nên dùng tên đầy đủ trong bảng. Các bản đã có điểm có thể được ghi làm mốc lịch sử mà không cần nộp lại.
+Đã kiểm tra cả 24 CSV. Mỗi file có đúng hai cột `id,sales`, 28.512 ID duy nhất theo đúng thứ tự `test.csv` và doanh số hữu hạn, không âm. Bản Step 18 và Step 19 có tên dễ nhầm, nên dùng tên đầy đủ trong bảng. Các bản đã có điểm có thể được ghi làm mốc lịch sử mà không cần nộp lại.
 
 ## Thứ tự đẩy mã lên GitHub
 
@@ -59,6 +60,7 @@ File trong bảng nằm ở thư mục `results/` của workspace có kết qu�
 | 7. Dự báo trực tiếp trên lịch sử gần | Step 19 | `src/step19_recent_global_log_direct.py`, `src/step19_recent_pf_z365_direct.py`, notebook Step 19. Mã `src/step19_recent_nhits365_dl.py` có thể ghi trong phần thí nghiệm nhánh DL365. | Ghi **0,36609** là bản thử mới nhất và giữ **0,36599** của Step 18 là điểm tốt nhất. Giải thích phần trực tiếp thêm vào và kết quả so sánh. |
 | 8. short-history per-family log-sales models | Step 20 | `src/step20_recent_pf_log180_rec.py`, `src/step20_recent_pf_log_dir2b.py`, [notebook](../notebooks/step20_recent_pf_log180_dir2b_grand_duong.ipynb) | Ghi điểm 0,36598 và thay đổi so với bản liền trước. |
 | 9. raw log-sales and hurdle experiments | Step 21 | `src/step21_recent_pf_hurdle_rec.py`, `src/step21_recent_pf_rawlog_rec.py`, [notebook](../notebooks/step21_recent_pf_rawlog_hurdle_grand_duong.ipynb) | Ghi điểm 0,36599 và thay đổi so với bản liền trước. |
+| 10. holiday-aware transaction and sales features | Step 22 | `src/step22_clean_txhat_v2.py`, `src/step22_puente_clean_pf_log_dir2b.py`, `src/step22_puente_clean_pf_log_rec.py`, [notebook](../notebooks/step22_puente_clean_txhat_pf_log_grand_duong.ipynb) | Ghi điểm 0,36598 và thay đổi so với bản liền trước. |
 
 Với mỗi đợt, ghi cả kết quả kiểm định và Kaggle nếu có. Có thể dùng mẫu [nhật ký thử nghiệm](experiments.md#mẫu-ghi-thử-nghiệm-tiếp-theo). README giữ các mốc chính để người đọc nắm được tiến trình, bảng trên giữ từng lần nộp.
 

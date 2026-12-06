@@ -2,7 +2,7 @@
 
 Dự đoán doanh số theo ngày cho **54 cửa hàng và 33 nhóm sản phẩm** của Corporación Favorita. Mỗi lần dự báo gồm **16 ngày** cho **1.782 chuỗi cửa hàng–nhóm hàng**, tương ứng 28.512 dòng dự báo.
 
-Dự án đi từ kiểm tra dữ liệu và baseline đến mô hình cây, học sâu và tổ hợp theo chặng dự báo. Các lần thử đến Step 21 được ghi theo thứ tự, kèm điểm kiểm định hoặc điểm Kaggle khi có.
+Dự án đi từ kiểm tra dữ liệu và baseline đến mô hình cây, học sâu và tổ hợp theo chặng dự báo. Các lần thử đến Step 22 được ghi theo thứ tự, kèm điểm kiểm định hoặc điểm Kaggle khi có.
 
 ## Quy trình phát triển
 
@@ -45,8 +45,9 @@ Các kỳ này dùng để kiểm định nội bộ. Kỳ Kaggle 16–31/08/201
 | Step 19 | Thử thêm dự báo trực tiếp toàn cục và theo nhóm hàng | 0,36609 |
 | **Step 20** | Rút cửa sổ chuẩn hóa nhánh đệ quy xuống 180 ngày và chia dự báo trực tiếp theo hai khối ngày. | **0,36598** |
 | Step 21 | Thử dự báo log-sales trực tiếp trên thang mục tiêu gốc và mô hình hurdle hai tầng theo nhóm hàng. | 0,36599 |
+| Step 22 | Điều chỉnh tín hiệu kỳ nghỉ Puente ở lượng giao dịch dự báo và các độ trễ doanh số. | 0,36598 |
 
-**Mốc Kaggle tốt nhất là Step 20 với 0,36598. Bản mới nhất là Step 21 với 0,36599.** Xem [lộ trình nộp và cập nhật mã](docs/submission-roadmap.md) để tra từng CSV và thứ tự đưa notebook, mã nguồn lên GitHub. Bảng này ghi các kết quả thực nghiệm. Phần dưới liệt kê mã đã được đưa vào repo theo từng đợt.
+**Mốc Kaggle tốt nhất là Step 20 với 0,36598. Bản mới nhất là Step 22 với 0,36598.** Xem [lộ trình nộp và cập nhật mã](docs/submission-roadmap.md) để tra từng CSV và thứ tự đưa notebook, mã nguồn lên GitHub. Bảng này ghi các kết quả thực nghiệm. Phần dưới liệt kê mã đã được đưa vào repo theo từng đợt.
 
 ## Mã mô hình đã đưa vào repo
 
@@ -61,6 +62,7 @@ Các kỳ này dùng để kiểm định nội bộ. Kỳ Kaggle 16–31/08/201
 | Step 19 | Thử nghiệm dự báo trực tiếp trên lịch sử gần | [Notebook mở đầu](notebooks/step19_recent_global_pfz365_dir_grand_duong.ipynb) | 0,36609 |
 | Step 20 | Rút cửa sổ chuẩn hóa nhánh đệ quy xuống 180 ngày và chia dự báo trực tiếp theo hai khối ngày. | [Notebook](notebooks/step20_recent_pf_log180_dir2b_grand_duong.ipynb) | 0,36598 |
 | Step 21 | Thử dự báo log-sales trực tiếp trên thang mục tiêu gốc và mô hình hurdle hai tầng theo nhóm hàng. | [Notebook](notebooks/step21_recent_pf_rawlog_hurdle_grand_duong.ipynb) | 0,36599 |
+| Step 22 | Điều chỉnh tín hiệu kỳ nghỉ Puente ở lượng giao dịch dự báo và các độ trễ doanh số. | [Notebook](notebooks/step22_puente_clean_txhat_pf_log_grand_duong.ipynb) | 0,36598 |
 
 Để chạy các notebook mô hình, cài thêm `requirements-models.txt`. Các notebook xuất tổ hợp đọc CSV dự báo thành phần từ những bước trước trong `results/`. Xem input ở phần nạp dữ liệu của từng notebook và đối chiếu với [lộ trình nộp](docs/submission-roadmap.md). Checkout mới có thể chạy kiểm tra dữ liệu và baseline khi có dữ liệu Kaggle. Các notebook mô hình cần thêm đầu vào của từng thí nghiệm.
 
