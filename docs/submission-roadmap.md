@@ -1,17 +1,17 @@
-# Lộ trình nộp Kaggle và cập nhật repo đến Step 23
+# Lộ trình nộp Kaggle và cập nhật repo đến Step 40
 
-Repo cá nhân bắt đầu bằng khám phá dữ liệu và baseline theo tuần. Lịch sử thực nghiệm bên dưới mô tả những gì thay đổi từ dự báo tham chiếu đến Step 23. Dùng nó để bổ sung mã và notebook theo mốc triển khai, mỗi mốc ghi rõ phần nào đã có thể chạy lại.
+Repo cá nhân bắt đầu bằng khám phá dữ liệu và baseline theo tuần. Lịch sử thực nghiệm bên dưới mô tả những gì thay đổi từ dự báo tham chiếu đến Step 40. Dùng nó để bổ sung mã và notebook theo mốc triển khai, mỗi mốc ghi rõ phần nào đã có thể chạy lại.
 
 ## Mốc cần nhớ
 
 - **Baseline repo cá nhân** đạt **0,55322 RMSLE nội bộ** qua ba kỳ, chưa có điểm Kaggle trong lộ trình này.
 - **Step 0** là mốc Kaggle ban đầu của chuỗi thí nghiệm, đạt **0,37473**.
 - **Step 18** đạt **0,36599**, cải thiện **0,00016** so với Step 17.
-- **Step 19** đạt **0,36609**. Mốc tốt nhất sau các lần tiếp theo là **Step 23, 0,36594**. Step 23 là bản mới nhất với **0,36594**.
+- **Step 23** đạt **0,36594**. Trong phạm vi đến Step 40, **Step 39** đạt mốc tốt nhất **0,36506** và bản mới nhất **Step 40** đạt **0,36507**.
 
 ## Bản nộp theo thứ tự
 
-File trong bảng nằm ở thư mục `results/` của workspace có kết quả thí nghiệm, hiện là `C:\Users\Admin\MachineLearning-Store-sales\results`. Các prefix như `36615` và `36599` là một phần tên file. Dùng cột **RMSLE Kaggle** để ghi điểm thực tế. Điểm các bước đến Step 18 được đối chiếu với bảng mốc trong notebook Step 19. Điểm Step 19 do người thực hiện xác nhận. Điểm Step 20–22 được ghi trong các notebook kế tiếp. Điểm Step 23 do người thực hiện xác nhận.
+File trong bảng nằm ở thư mục `results/` trong workspace chạy thử nghiệm. Các prefix như `36615` và `36599` là một phần tên file. Dùng cột **RMSLE Kaggle** để ghi điểm thực tế. Điểm các bước đến Step 18 được đối chiếu với bảng mốc trong notebook Step 19. Điểm Step 19 do người thực hiện xác nhận. Điểm Step 20–22 được ghi trong các notebook kế tiếp. Điểm Step 23 và Step 40 do người thực hiện xác nhận. Các điểm Step 24–39 lấy từ bảng mốc trong notebook Step 40.
 
 `Δ` là điểm so với lần nộp liền trước, số âm là cải thiện. Cột cuối giữ điểm tốt nhất đã đạt tính đến từng lần nộp.
 
@@ -42,8 +42,25 @@ File trong bảng nằm ở thư mục `results/` của workspace có kết qu�
 | 21 | Thử dự báo log-sales trực tiếp trên thang mục tiêu gốc và mô hình hurdle hai tầng theo nhóm hàng. | `submission_36598_step21_recent_pf_rawlog_hurdle_grand.csv` | 0,36599 | +0,00001 | 0,36598 |
 | 22 | Điều chỉnh tín hiệu kỳ nghỉ Puente ở lượng giao dịch dự báo và các độ trễ doanh số. | `submission_36598_step22_puente_clean_txhat_pf_log_grand.csv` | 0,36598 | −0,00001 | 0,36598 |
 | 23 | Thêm đặc trưng cửa hàng tương đồng trong cùng nhóm hàng, nhánh đệ quy 120 ngày và nhánh trực tiếp chia ba khối. | `submission_36598_step23_pf_rec120_peer_dir4b_grand.csv` | 0,36594 | −0,00004 | **0,36594** |
+| 24 | Mở rộng cửa sổ huấn luyện, giữ chuẩn hóa Z-score theo chuỗi và chia dự báo trực tiếp thành ba chặng. | `submission_36594_step24_pf_z_multiyear_promo_peer_grand.csv` | 0,36585 | −0,00009 | **0,36585** |
+| 25 | Thử loss Huber trên log-sales và rút gọn tổ hợp theo chặng. | `submission_36585_step25_multiyear_huber_logrec_grand.csv` | 0,36570 | −0,00015 | **0,36570** |
+| 26 | Dùng mức log-sales gần một năm làm tâm thích nghi cho nhánh Huber và thử tổ hợp tám cột. | `submission_36570_step26_multiyear_mu365_logrec_clean8_grand.csv` | 0,36562 | −0,00008 | **0,36562** |
+| 27 | Đối chứng mô hình trực tiếp và WaveNet với tổ hợp Huber bảy cột. | `submission_36562_step27_clean7_pure_huber_grand.csv` | 0,36559 | −0,00003 | **0,36559** |
+| 28 | Thử nhánh Huber theo nhóm hàng trên toàn lịch sử và so sánh các đầu vào toàn lịch sử. | `submission_36559_step28_fullhist_s2cat_pfz_fh28_grand.csv` | 0,36559 | 0,00000 | 0,36559 |
+| 29 | Thử hurdle dự báo xác suất có bán và mức doanh số khi có bán, rồi ghép theo hai chế độ. | `submission_36559_step29_2regime_hurdle_intermittency_grand.csv` | 0,36585 | +0,00026 | 0,36559 |
+| 30B | Đối chứng bỏ thống kê cửa sổ 24 ngày ở nhánh S3 và chọn một tổ hợp gọn hơn. | `submission_36559_step30b_s3_no_st24_top5_grand.csv` | 0,36559 | −0,00026 | 0,36559 |
+| 31 | Làm sạch đợt gián đoạn dữ liệu theo nhóm hàng và kết hợp boosted hybrid với dự báo trực tiếp V7. | `submission_36559_step31_etl_clean_boosted_hybrid_grand.csv` | 0,36554 | −0,00005 | **0,36554** |
+| 32 | Huấn luyện lại nhánh theo nhóm hàng trên dữ liệu đã làm sạch, với hai dạng chuẩn hóa log-sales và Z-score. | `submission_36554_step32_etl_v2_core_triple_grand.csv` | 0,36545 | −0,00009 | **0,36545** |
+| 33 | So sánh loss L2 trên lịch sử gần với nhánh Huber nhiều năm. | `submission_36545_step33_recent_l2_etl_v2_grand.csv` | 0,36550 | +0,00005 | 0,36545 |
+| 34 | Kết hợp boosted hybrid bỏ thống kê st24 với các mô hình theo nhóm hàng đã làm sạch. | `submission_36545_step34_nost24_hyb_v2_etl_grand.csv` | 0,36531 | −0,00019 | **0,36531** |
+| 35 | Ghép ba nhánh boosted hybrid, S2 CatBoost và dự báo toàn cục bổ sung. | `submission_36531_step35_hyb_tri_zclean_s2cat_grand.csv` | 0,36522 | −0,00009 | **0,36522** |
+| 36 | So sánh boosted hybrid chuẩn hóa Z-score trên lịch sử một năm và toàn lịch sử. | `submission_36522_step36_hyb_z_multiscale_grand.csv` | 0,36516 | −0,00006 | **0,36516** |
+| 37 | Thử bỏ S9 và đưa XGBoost Huber cùng nhánh Z-score đã làm sạch vào tổ hợp. | `submission_36516_step37_zero_s9_xgb_elite_grand.csv` | 0,36507 | −0,00009 | **0,36507** |
+| 38 | Cân lại tổ hợp với boosted hybrid, S3 hurdle và một tỷ trọng nhỏ cho S9. | `submission_36507_step38_surgical_p31_s3hur_grand.csv` | 0,36507 | 0,00000 | 0,36507 |
+| 39 | Thêm nhánh học sâu hurdle và dự báo trực tiếp toàn cục 16 ngày. Ghép hai nhánh theo chặng. | `submission_36507_step39_dl_v2_gz_dir_v2_grand.csv` | 0,36506 | −0,00001 | **0,36506** |
+| 40 | Đối chứng Poisson và Tweedie. Xuất dự báo ba nhánh theo chặng với quy tắc giữ 0 cho chuỗi bất hoạt. | `submission_36506_step40_grand_finale_tri_branch.csv` | 0,36507 | +0,00001 | 0,36506 |
 
-Đã kiểm tra cả 25 CSV. Mỗi file có đúng hai cột `id,sales`, 28.512 ID duy nhất theo đúng thứ tự `test.csv` và doanh số hữu hạn, không âm. Bản Step 18 và Step 19 có tên dễ nhầm, nên dùng tên đầy đủ trong bảng. Các bản đã có điểm có thể được ghi làm mốc lịch sử mà không cần nộp lại.
+Đã kiểm tra định dạng các CSV Step 24–40 theo cùng quy tắc của 25 bản trước. Mỗi file có đúng hai cột `id,sales`, 28.512 ID duy nhất theo đúng thứ tự `test.csv` và doanh số hữu hạn, không âm. Bản Step 18 và Step 19 có tên dễ nhầm, nên dùng tên đầy đủ trong bảng. Các bản đã có điểm có thể được ghi làm mốc lịch sử mà không cần nộp lại.
 
 ## Thứ tự đẩy mã lên GitHub
 
@@ -63,6 +80,9 @@ File trong bảng nằm ở thư mục `results/` của workspace có kết qu�
 | 9. raw log-sales and hurdle experiments | Step 21 | `src/step21_recent_pf_hurdle_rec.py`, `src/step21_recent_pf_rawlog_rec.py`, [notebook](../notebooks/step21_recent_pf_rawlog_hurdle_grand_duong.ipynb) | Ghi điểm 0,36599 và thay đổi so với bản liền trước. |
 | 10. holiday-aware transaction and sales features | Step 22 | `src/step22_clean_txhat_v2.py`, `src/step22_puente_clean_pf_log_dir2b.py`, `src/step22_puente_clean_pf_log_rec.py`, [notebook](../notebooks/step22_puente_clean_txhat_pf_log_grand_duong.ipynb) | Ghi điểm 0,36598 và thay đổi so với bản liền trước. |
 | 11. peer features and best Kaggle submission | Step 23 | `src/step23_pf_multi16_direct.py`, `src/step23_pf_peer_dir4b.py`, `src/step23_pf_recent120_peer_rec.py`, [notebook](../notebooks/step23_pf_rec120_peer_dir4b_grand_duong.ipynb) | Ghi điểm 0,36594 và thay đổi so với bản liền trước. |
+| 12. Đa niên và nhu cầu gián đoạn | Step 24–30B | Các notebook tương ứng cùng module chuẩn hóa Z-score, Huber, WaveNet, hurdle và nhánh S3. | Ghi từng lần nộp và mốc 0,36559. |
+| 13. Làm sạch dữ liệu và boosted hybrid | Step 31–38 | Bộ làm sạch ETL, các module hybrid và notebook tổ hợp theo chặng. | Đối chiếu Step 37 và 38 cùng đạt 0,36507. |
+| 14. Tổ hợp hai và ba nhánh | Step 39–40 | Mô hình học sâu, dự báo trực tiếp toàn cục, đối chứng Poisson/Tweedie và các notebook xuất bản nộp. | Ghi Step 39 đạt 0,36506 và Step 40 đạt 0,36507. |
 
 Với mỗi đợt, ghi cả kết quả kiểm định và Kaggle nếu có. Có thể dùng mẫu [nhật ký thử nghiệm](experiments.md#mẫu-ghi-thử-nghiệm-tiếp-theo). README giữ các mốc chính để người đọc nắm được tiến trình, bảng trên giữ từng lần nộp.
 
@@ -74,4 +94,4 @@ Ví dụ tên mô tả khi lưu kết quả hoặc khi cần tạo một lượt
 - `Step 18 | PF-Log365 trực tiếp và đệ quy | 11 cột, 3 chặng`
 - `Step 19 | Global Direct + Per-Family Direct | 12 cột, 3 chặng`
 
-Dùng Step 23 (0,36594) làm tham chiếu cho lần thử tiếp theo. Một lần thử có thay đổi cấu hình, cutoff hoặc tập ID cần ghi rõ trước khi so sánh.
+Dùng Step 39 (0,36506) làm tham chiếu khi so sánh các bản đến Step 40. Một lần thử có thay đổi cấu hình, cutoff hoặc tập ID cần ghi rõ trước khi so sánh.

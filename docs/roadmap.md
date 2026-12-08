@@ -12,6 +12,12 @@ Mỗi giai đoạn tạo ra một kết quả có thể kiểm tra và giải th
 | 06. Tổ hợp và giải thích | Học trọng số từ dự báo ngoài mẫu. So sánh trọng số chung với trọng số theo chặng dự báo. Dùng SHAP cho một mô hình cây. | Kết quả có và không ghép, biểu đồ theo ngày dự báo và một ca giải thích cụ thể. |
 | 07. Xuất dự báo và cập nhật | Xuất `id,sales`, kiểm tra đủ ID và giá trị không âm. Ghi điểm Kaggle theo phiên bản nếu có. | CSV có 28.512 dòng theo thứ tự test, kèm cấu hình và mục tương ứng trong nhật ký. |
 
-## Sau Step 23
+## Từ Step 24 đến Step 40
 
-Dùng Step 23 (0,36594 Kaggle) làm mốc. Đối chiếu các thay đổi trên cùng ba kỳ kiểm định, ghi điểm theo chặng và phân tích sai số theo nhóm hàng. Xem [lịch sử bản nộp và file tương ứng](submission-roadmap.md).
+- Step 24–30B so sánh cửa sổ lịch sử, loss Huber, WaveNet và mô hình hurdle cho chuỗi bán gián đoạn.
+- Step 31–38 làm sạch đợt gián đoạn dữ liệu, rồi thử lại tổ hợp boosting trực tiếp và đệ quy.
+- Step 39–40 thử nhánh học sâu và dự báo trực tiếp toàn cục, rồi đối chiếu tổ hợp hai nhánh và ba nhánh.
+
+Để tái lập tổ hợp, đặt dữ liệu Kaggle trong `data/raw/` và dựng các dự báo thành phần theo thứ tự trong [nhật ký thử nghiệm](experiments.md). Ô nạp dữ liệu trong notebook ghi các tên CSV cần có trong `results/`. Một số notebook tổng hợp đọc trực tiếp các cache từ lần huấn luyện trước. Checkout mới cần tạo lại hoặc bổ sung các cache đó để chạy trọn vẹn các notebook tổng hợp.
+
+Step 39 đạt 0,36506, thấp nhất trong phạm vi đến Step 40. Xem [lịch sử bản nộp và file tương ứng](submission-roadmap.md).

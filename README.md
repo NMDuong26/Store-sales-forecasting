@@ -2,7 +2,7 @@
 
 Dự đoán doanh số theo ngày cho **54 cửa hàng và 33 nhóm sản phẩm** của Corporación Favorita. Mỗi lần dự báo gồm **16 ngày** cho **1.782 chuỗi cửa hàng–nhóm hàng**, tương ứng 28.512 dòng dự báo.
 
-Dự án đi từ kiểm tra dữ liệu và baseline đến mô hình cây, học sâu và tổ hợp theo chặng dự báo. Các lần thử đến Step 23 được ghi theo thứ tự, kèm điểm kiểm định hoặc điểm Kaggle khi có.
+Dự án đi từ kiểm tra dữ liệu và baseline đến mô hình cây, học sâu và tổ hợp theo chặng dự báo. Các lần thử đến Step 40 được ghi theo thứ tự, kèm điểm kiểm định hoặc điểm Kaggle khi có.
 
 ## Quy trình phát triển
 
@@ -47,8 +47,15 @@ Các kỳ này dùng để kiểm định nội bộ. Kỳ Kaggle 16–31/08/201
 | Step 21 | Thử dự báo log-sales trực tiếp trên thang mục tiêu gốc và mô hình hurdle hai tầng theo nhóm hàng. | 0,36599 |
 | Step 22 | Điều chỉnh tín hiệu kỳ nghỉ Puente ở lượng giao dịch dự báo và các độ trễ doanh số. | 0,36598 |
 | **Step 23** | Thêm đặc trưng cửa hàng tương đồng trong cùng nhóm hàng, nhánh đệ quy 120 ngày và nhánh trực tiếp chia ba khối. | **0,36594** |
+| Step 24 | Mở rộng cửa sổ huấn luyện, giữ chuẩn hóa Z-score theo chuỗi và chia dự báo trực tiếp thành ba chặng. | 0,36585 |
+| Step 27 | Đối chứng mô hình trực tiếp và WaveNet với tổ hợp Huber bảy cột. | 0,36559 |
+| Step 32 | Huấn luyện lại nhánh theo nhóm hàng trên dữ liệu đã làm sạch, với hai dạng chuẩn hóa log-sales và Z-score. | 0,36545 |
+| Step 34 | Kết hợp boosted hybrid bỏ thống kê st24 với các mô hình theo nhóm hàng đã làm sạch. | 0,36531 |
+| Step 37 | Thử bỏ S9 và đưa XGBoost Huber cùng nhánh Z-score đã làm sạch vào tổ hợp. | 0,36507 |
+| **Step 39** | Thêm nhánh học sâu hurdle và dự báo trực tiếp toàn cục 16 ngày. Ghép hai nhánh theo chặng. | **0,36506** |
+| Step 40 | Đối chứng Poisson và Tweedie. Xuất dự báo ba nhánh theo chặng với quy tắc giữ 0 cho chuỗi bất hoạt. | 0,36507 |
 
-**Mốc Kaggle tốt nhất là Step 23 với 0,36594. Bản mới nhất là Step 23 với 0,36594.** Xem [lộ trình nộp và cập nhật mã](docs/submission-roadmap.md) để tra từng CSV và thứ tự đưa notebook, mã nguồn lên GitHub. Bảng này ghi các kết quả thực nghiệm. Phần dưới liệt kê mã đã được đưa vào repo theo từng đợt.
+**Step 39 đạt điểm Kaggle tốt nhất trong phạm vi repo này với 0,36506. Step 40 là bản mới nhất với 0,36507.** Xem [lộ trình nộp và cập nhật mã](docs/submission-roadmap.md) để tra từng CSV và thứ tự đưa notebook, mã nguồn lên GitHub. Bảng này ghi các kết quả thực nghiệm. Phần dưới liệt kê mã đã được đưa vào repo theo từng đợt.
 
 ## Mã mô hình đã đưa vào repo
 
@@ -65,6 +72,10 @@ Các kỳ này dùng để kiểm định nội bộ. Kỳ Kaggle 16–31/08/201
 | Step 21 | Thử dự báo log-sales trực tiếp trên thang mục tiêu gốc và mô hình hurdle hai tầng theo nhóm hàng. | [Notebook](notebooks/step21_recent_pf_rawlog_hurdle_grand_duong.ipynb) | 0,36599 |
 | Step 22 | Điều chỉnh tín hiệu kỳ nghỉ Puente ở lượng giao dịch dự báo và các độ trễ doanh số. | [Notebook](notebooks/step22_puente_clean_txhat_pf_log_grand_duong.ipynb) | 0,36598 |
 | Step 23 | Thêm đặc trưng cửa hàng tương đồng trong cùng nhóm hàng, nhánh đệ quy 120 ngày và nhánh trực tiếp chia ba khối. | [Notebook](notebooks/step23_pf_rec120_peer_dir4b_grand_duong.ipynb) | 0,36594 |
+| Step 24–30B | Cửa sổ nhiều năm, Huber, WaveNet và hurdle | [Notebook](notebooks/step24_pf_z_multiyear_promo_peer_grand_duong.ipynb) | 0,36559 |
+| Step 31–38 | Làm sạch ETL, boosted hybrid và đối chứng tổ hợp | [Notebook](notebooks/step31_etl_clean_boosted_hybrid_direct_v7_grand_duong.ipynb) | 0,36507 |
+| Step 39 | Học sâu và dự báo trực tiếp toàn cục, ghép hai nhánh | [Notebook](notebooks/step39_dl_v2_gz_dir_v2_dual_grand_duong.ipynb) | 0,36506 |
+| Step 40 | Đối chứng Poisson/Tweedie và tổ hợp ba nhánh | [Notebook](notebooks/step40_grand_finale_tri_branch_hz3_duong.ipynb) | 0,36507 |
 
 Để chạy các notebook mô hình, cài thêm `requirements-models.txt`. Các notebook xuất tổ hợp đọc CSV dự báo thành phần từ những bước trước trong `results/`. Xem input ở phần nạp dữ liệu của từng notebook và đối chiếu với [lộ trình nộp](docs/submission-roadmap.md). Checkout mới có thể chạy kiểm tra dữ liệu và baseline khi có dữ liệu Kaggle. Các notebook mô hình cần thêm đầu vào của từng thí nghiệm.
 
